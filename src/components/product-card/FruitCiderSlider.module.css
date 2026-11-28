@@ -1,0 +1,67 @@
+.page { min-height: 100dvh; padding: 14px 14px 74px; background: #fff; color: #111; }
+.scene { position: relative; display: flex; flex-direction: column; min-height: 620px; height: calc(100dvh - 88px); overflow: hidden; border-radius: 8px; background: #a80fe0; }
+.header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 32px; }
+.header button, .header a { border: 0; background: none; color: inherit; text-decoration: none; cursor: pointer; font-size: 14px; font-weight: 650; }
+.header .brand { display: flex; align-items: center; flex-direction: column; gap: 1px; padding: 0; font-size: 10px; font-weight: 400; }
+.brand small { display: block; font-size: 5px; line-height: 1.8; }
+.nav { display: flex; align-items: center; gap: 34px; }
+.header .collection { white-space: nowrap; }
+.stage { position: relative; flex: 1; min-height: 0; isolation: isolate; touch-action: pan-y; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.stage:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.flavorName { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding-bottom: 4%; color: #fff; font-size: 340px; font-weight: 750; line-height: 1; pointer-events: none; user-select: none; }
+.canAssembly { position: absolute; left: calc(50% - 137px); top: calc(50% - 295px); width: 274px; height: 590px; z-index: 3; pointer-events: none; }
+.can { display: block; width: 100%; height: 100%; background-image: url('/cider-flavor-cutouts.png'); background-size: 558.55% 170.67%; background-position: var(--can-x) 0%; clip-path: polygon(13% 2%, 88% 2%, 88% 5%, 94% 8%, 96% 12%, 96% 94%, 92% 98%, 83% 100%, 19% 100%, 9% 98%, 7% 94%, 7% 12%, 10% 8%, 13% 5%); }
+.shadow { position: absolute; z-index: 0; width: 320px; height: 28px; left: 49%; top: calc(50% + 265px); background: #172306; opacity: .5; border-radius: 50%; filter: blur(12px); transform: rotate(-12deg); pointer-events: none; }
+.orbit { position: absolute; inset: 0; pointer-events: none; }
+.fruitPosition { position: absolute; width: 250px; height: 220px; }
+.fruit { display: block; width: 100%; height: 100%; background-image: url('/cider-flavor-cutouts.png'); background-size: 300% 243.8%; background-position: calc(var(--column) * 50%) 100%; filter: drop-shadow(10px 18px 9px #0002); }
+.exotic { clip-path: polygon(30% 1%, 38% 10%, 55% 26%, 75% 43%, 98% 57%, 99% 65%, 87% 82%, 70% 87%, 60% 96%, 47% 94%, 38% 87%, 25% 86%, 14% 77%, 8% 67%, 8% 50%, 11% 31%, 18% 14%); }
+.apple { clip-path: polygon(27% 3%, 40% 14%, 49% 33%, 65% 48%, 92% 55%, 95% 69%, 80% 87%, 58% 96%, 35% 93%, 18% 79%, 12% 60%, 13% 35%); }
+.pear { clip-path: polygon(25% 2%, 39% 9%, 52% 34%, 67% 47%, 87% 57%, 96% 72%, 86% 86%, 66% 95%, 41% 95%, 20% 80%, 10% 57%, 12% 28%); }
+.fruit0 { left: 5%; top: -2%; transform: rotate(-22deg); }
+.fruit1 { right: 5%; top: -6%; transform: rotate(17deg) scale(.9); }
+.fruit2 { left: 5%; bottom: -1%; transform: rotate(48deg) scale(.86); }
+.fruit3 { right: 4%; bottom: -1%; transform: rotate(-28deg); }
+.footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 14px 32px 20px; position: relative; z-index: 5; }
+.footer button { cursor: pointer; color: #111; background: transparent; }
+.slideButton { min-width: 190px; padding: 8px 28px; border: 1px solid #182516; border-radius: 999px; font-size: 19px; line-height: 1.2; }
+.slideButton:hover { background: #ffffff20; }
+.slideButton:disabled { cursor: default; }
+.playButton { display: grid; place-items: center; justify-self: end; height: 36px; width: 36px; border: 1px solid #0005; border-radius: 50%; }
+.playButton:disabled { opacity: .4; cursor: default; }
+.dots { display: flex; }
+.dots button { display: grid; place-items: center; width: 28px; height: 36px; padding: 0; border: 0; }
+.dots span { width: 6px; height: 6px; border-radius: 50%; background: #0004; }
+.dots [aria-current=true] span { background: #fff; }
+.scene button:focus-visible, .scene a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.dialog { width: min(420px, calc(100% - 32px)); padding: 24px; border: 0; border-radius: 8px; color: #111; }
+.dialog::backdrop { background: #0006; }
+.dialogHeading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.dialogHeading h2 { margin: 0; font-size: 22px; }
+.dialogHeading button { display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+.dialog p { line-height: 1.6; }
+.flavorList { display: flex; flex-direction: column; }
+.flavorList button { display: flex; align-items: center; gap: 12px; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid #eee; font-size: 16px; cursor: pointer; }
+.flavorList span { width: 14px; height: 14px; border-radius: 50%; }
+.flavorList small { margin-left: auto; font-size: 12px; color: #666; }
+@media (min-width: 1500px) { .flavorName { font-size: 420px; } .fruitPosition { width: 310px; height: 260px; } }
+@media (max-width: 1100px) { .flavorName { font-size: 200px; } .canAssembly { width: 230px; height: 495px; left: calc(50% - 115px); top: calc(50% - 248px); } .fruitPosition { width: 210px; height: 180px; } .shadow { top: calc(50% + 220px); } .nav { gap: 22px; } }
+@media (max-width: 700px) {
+  .page { padding: 8px 8px 74px; }
+  .scene { min-height: 570px; height: calc(100dvh - 82px); }
+  .header { padding: 20px 16px; flex-wrap: wrap; gap: 20px; }
+  .header .brand { font-size: 9px; }
+  .header .collection { font-size: 12px; }
+  .nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
+  .nav button, .nav a { font-size: 11px; padding: 0; }
+  .flavorName { font-size: 88px; align-items: start; padding-top: 30px; }
+  .canAssembly { width: 190px; height: 410px; left: calc(50% - 95px); top: calc(50% - 190px); }
+  .fruitPosition { width: 135px; height: 115px; }
+  .fruit0 { left: -9%; top: 13%; }.fruit1 { right: -9%; top: 19%; }.fruit2 { left: -7%; bottom: -1%; }.fruit3 { right: -7%; bottom: 2%; }
+  .shadow { width: 180px; top: calc(50% + 185px); height: 20px; }
+  .footer { padding: 16px 16px 20px; gap: 8px; }
+  .slideButton { min-width: 150px; padding: 8px 16px; font-size: 16px; }
+  .dots button { width: 18px; }.playButton { width: 30px; height: 30px; }
+}
+@media (max-height: 760px) and (min-width: 701px) { .canAssembly { width: 200px; height: 430px; left: calc(50% - 100px); top: calc(50% - 215px); }.shadow { top: calc(50% + 190px); } }

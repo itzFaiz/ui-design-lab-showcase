@@ -1,0 +1,39 @@
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #eff3f1;
+}
+
+.honeycomb {
+  --hex-width: max(4.5rem, calc(100vw / 7), calc(100dvh / 7.794));
+  --hex-height: calc(var(--hex-width) * 0.866);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--hex-width) * 7);
+  height: calc(var(--hex-height) * 9);
+  transform: translate(-50%, -50%);
+}
+
+.hexagon {
+  position: absolute;
+  left: calc(var(--column) * var(--hex-width) * 0.75);
+  top: calc(var(--row) * var(--hex-height));
+  display: grid;
+  place-items: center;
+  width: var(--hex-width);
+  height: var(--hex-height);
+  clip-path: polygon(25% 1%, 75% 1%, 99% 50%, 75% 99%, 25% 99%, 1% 50%);
+  background: rgba(218, 231, 228, 0.4);
+}
+
+.hexagon:nth-child(3n) { background: rgba(224, 226, 238, 0.4); }
+.hexagon:nth-child(5n) { background: rgba(242, 217, 218, 0.4); }
+.hexagon span { font-size: 2rem; line-height: 1; opacity: 0.5; user-select: none; }
+
+@media (max-width: 900px) {
+  .hexagon span { font-size: 1.5rem; }
+}

@@ -1,0 +1,3 @@
+.page { display: flex; align-items: center; justify-content: center; min-height: 100dvh; padding: 48px 24px 112px; background: #edf0ef; }
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 332px)); align-items: start; justify-content: center; gap: 32px; width: min(100%, 1060px); margin: 0; padding: 0; list-style: none; }
+.list > li { min-width: 0; }

@@ -1,0 +1,5 @@
+{
+  "title": "Model Picker",
+  "description": "Dark command palette for searching and selecting a Google AI model, with an highlighted active row and footer shortcuts.",
+  "tags": ["command-palette", "dark", "modal", "search"]
+}

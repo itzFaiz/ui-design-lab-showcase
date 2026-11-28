@@ -1,0 +1,55 @@
+.game {
+  padding: 1.5rem;
+  background: #eceff7;
+  color: #51566a;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.shell { width: min(100%, 25rem); margin: 0 auto; }
+.header, .headerActions, .subHeader, .actions, .time { display: flex; align-items: center; }
+.header { justify-content: space-between; gap: 1rem; }
+.header h2 { margin: 0; font-size: 1.5rem; font-weight: 650; }
+.headerActions { gap: 0.75rem; }
+.iconButton { display: grid; flex-shrink: 0; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 8px; background: #eceff7; color: #777d9c; box-shadow: 5px 5px 12px #d2d5dc, -5px -5px 12px #fff; cursor: pointer; }
+.game button:disabled { opacity: 0.4; cursor: default; }
+.game button:focus-visible, .game select:focus-visible { outline: 2px solid #51566a; outline-offset: 3px; }
+.iconButton:not(:disabled):active, .iconButton[aria-pressed="true"] { color: #323647; box-shadow: inset 3px 3px 6px #c9cbd2, inset -3px -3px 6px #fff; }
+.subHeader { justify-content: space-between; gap: 1rem; margin: 1.25rem 0; }
+.subHeader select { max-width: 50%; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1.25rem; font-weight: 600; cursor: pointer; }
+.mistakes { font-size: 0.8rem; white-space: nowrap; }
+.mistakes strong { margin-left: 0.25rem; color: #b34b2b; font-variant-numeric: tabular-nums; }
+.boardFrame { position: relative; padding: 0.5rem; border-radius: 8px; box-shadow: 5px 5px 10px #d4d7de, -5px -5px 10px #fff; }
+.board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; padding: 0.25rem; border-radius: 6px; box-shadow: inset 4px 4px 8px #d4d7de, inset -4px -4px 8px #fff; }
+.cell { position: relative; min-width: 0; min-height: 0; padding: 3px; }
+.cell[data-right-edge="true"] { border-right: 2px solid #aeb6d1; }
+.cell[data-bottom-edge="true"] { border-bottom: 2px solid #aeb6d1; }
+.cell input { display: block; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 4px; background: #eceff7; color: #323647; box-shadow: 2px 2px 3px #d4d7de, -2px -2px 3px #fff; font: inherit; font-size: 1rem; font-weight: 600; text-align: center; caret-color: transparent; }
+.cell input.given { color: #777d9c; }
+.cell[data-related="true"] input { background: #d7ddef; }
+.cell[data-same="true"] input { background: #c7d1ea; }
+.cell[data-selected="true"] input { background: #e6e8f3; box-shadow: inset 2px 2px 4px #c9cbd2, inset -2px -2px 4px #fff; outline: 2px solid #7a82a4; outline-offset: -1px; }
+.cell input[aria-invalid="true"] { color: #ae3e2f; background: #f5dedb; }
+.cell input:focus-visible { outline: 2px solid #51566a; outline-offset: -1px; }
+.notes { position: absolute; inset: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); pointer-events: none; font-size: 0.55rem; line-height: 1; color: #51566a; }
+.notes span { display: grid; place-items: center; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 8px; background: #eceff7f5; }
+.overlay strong { font-size: 1.5rem; }
+.overlay button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 0; border-radius: 8px; background: #51566a; color: #fff; font: inherit; cursor: pointer; }
+.actions { gap: 0.75rem; margin: 1.5rem 0; }
+.actions > .iconButton { border-radius: 50%; }
+.time { gap: 0.5rem; margin-left: auto; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.time .iconButton { border-radius: 50%; }
+.numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+.numbers button { display: grid; place-items: center; min-width: 0; height: 3.25rem; border: 0; border-radius: 8px; background: #eceff7; color: #51566a; box-shadow: 3px 3px 8px #dbdee6, -3px -3px 8px #fff; font: inherit; font-size: 1.5rem; font-weight: 500; cursor: pointer; }
+.numbers button:not(:disabled):active { box-shadow: inset 3px 3px 6px #c9cbd2, inset -3px -3px 6px #fff; }
+.numbers .erase { background: #7a82a4; color: #fff; }
+
+@media (max-width: 480px) {
+  .game { padding: 1rem; }
+  .actions { gap: 0.5rem; }
+  .iconButton { width: 2.5rem; height: 2.5rem; }
+  .time { gap: 0.3rem; font-size: 0.85rem; }
+  .cell { padding: 2px; }
+  .cell input { font-size: 0.9rem; }
+  .numbers { gap: 0.5rem; }
+}

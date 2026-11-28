@@ -1,0 +1,5 @@
+{
+  "title": "v3",
+  "description": "Developer portfolio tab with a React Three Fiber canvas and GSAP ScrollTrigger section choreography.",
+  "tags": ["Portfolio", "R3F", "GSAP"]
+}
