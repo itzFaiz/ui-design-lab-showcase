@@ -2,6 +2,8 @@
 
 A Next.js playground for designing and comparing several UI variations of the same page side by side: landing pages, category grids, product cards, storefront flows, portfolio concepts, small games and 3D scenes.
 
+**Live demo: [ui-design-lab-showcase.vercel.app](https://ui-design-lab-showcase.vercel.app)**
+
 Designed and developed by [Faizan Pathan](https://faizan-pathan.vercel.app), Senior Frontend & Mobile Developer.
 
 ## What it demonstrates
